@@ -1,11 +1,3 @@
-# Snapshot identities cover exact UTF-8 bytes on every checkout platform.
-data/historical/** -text
-data/observations/** -text
-tests/fixtures/** -text
-
-# General-document reference packets pin exact input bytes and spans.
-examples/document-workshop/** -text
-
-# Preserve exact policy-source captures across platforms.
-data/policy-case/**/document.txt text eol=lf
-data/policy-case/**/source.html -text
+data/** linguist-vendored
+*.jsonl linguist-vendored
+*.csv linguist-vendored
