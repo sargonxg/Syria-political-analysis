@@ -1,5 +1,7 @@
 # Middle East · Political Analysis
 
+[![CI](https://github.com/sargonxg/Syria-political-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/sargonxg/Syria-political-analysis/actions/workflows/ci.yml)
+
 Explore historical conflict data, examine political documents and compare reporting. Keep source text, recorded observations and analyst interpretation distinct; export cited context for further policy research.
 
 ## What this is
