@@ -48,7 +48,10 @@ def main(argv=None) -> int:
 
     temporary = None
     if args.output is None:
+        # build_policy_case.py requires the output path to not exist yet
+        # (mkdir exist_ok=False), so allocate a unique path without creating it.
         temporary = Path(tempfile.mkdtemp(prefix="policy-case-smoke-"))
+        shutil.rmtree(temporary)
         output = temporary
     else:
         output = args.output.expanduser().resolve()
