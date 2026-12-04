@@ -1,26 +1,36 @@
 # Syria Political Analysis · Verified local tour
 
 This walkthrough contains only commands verified in this environment.
+On PEP 668 / externally managed Python hosts, use a virtual environment
+before installing extras.
 
-## 1) Install dependencies
+## 1) Create a virtual environment and install dependencies
 
 ```sh
-python3 -m pip install -e '.[dev,desk,test]'
+python3 -m venv .venv
+.venv/bin/python -m pip install -U pip
+.venv/bin/python -m pip install -e '.[dev,desk,test]'
 ```
 
 ## 2) Build and open the complete policy-document case
 
 ```sh
-python3 scripts/build_policy_case.py --output /tmp/policy-case
+.venv/bin/python scripts/build_policy_case.py --output /tmp/policy-case
 python3 -m http.server 8768 --bind 127.0.0.1 --directory /tmp/policy-case
 ```
 
 Open `http://127.0.0.1:8768/`.
 
+Optional one-shot smoke check (build + required artifact assertions):
+
+```sh
+.venv/bin/python scripts/smoke_policy_case.py --output /tmp/policy-case-smoke
+```
+
 ## 3) Run the core Python test suite used in CI
 
 ```sh
-python3 -m unittest discover -s tests -v
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 ## 4) Run the Node test set used in CI

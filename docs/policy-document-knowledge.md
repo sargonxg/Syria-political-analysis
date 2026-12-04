@@ -12,11 +12,11 @@ Everything below runs without a model account, cloud service or database server.
 ## Run it
 
 Python 3.11+ with the standard SQLite FTS5 extension is sufficient. From the
-repository's `codex/policy-document-knowledge-20261107` branch:
+repository root (see [TOUR.md](TOUR.md) for the verified virtualenv install):
 
 ```sh
-python scripts/build_policy_case.py --output output/policy-case
-python -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
+python3 scripts/build_policy_case.py --output output/policy-case
+python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
 ```
 
 Open **http://127.0.0.1:8768/**. Choose one of four questions, follow a graph
