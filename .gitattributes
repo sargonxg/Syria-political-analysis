@@ -8,6 +8,7 @@ examples/document-workshop/** -text
 
 # Preserve exact policy-source captures across platforms.
 data/policy-case/**/document.txt text eol=lf
+data/policy-case/**/source.html -text
 
 # Large fixtures should not dominate GitHub language stats.
 data/** linguist-vendored
