@@ -65,6 +65,8 @@ test('reproduction recipe preserves snapshot IDs and qualifies unsupported CLI s
   assert.ok(result.includes('provider: '+'a'.repeat(64)));
   assert.ok(result.includes('does not reproduce those extra selections'));
   assert.ok(result.includes('ascending date and ID order'));
+  assert.ok(result.includes('python3 -m pip install -e .'));
+  assert.ok(result.includes('python3 scripts/build_showcase.py'));
   assert.ok(!result.includes('Private question'));
   const annual=reproductionRecipe({...state,scope:'indicators',indicatorCode:'NY.GDP.MKTP.KD'},[],'https://example.test/');
   assert.match(annual,/--indicator 'NY.GDP.MKTP.KD' --from-year 1900 --to-year 2100/);

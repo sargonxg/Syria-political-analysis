@@ -2,6 +2,28 @@
 
 Explore historical conflict data, examine political documents and compare reporting. Keep source text, recorded observations and analyst interpretation distinct; export cited context for further policy research.
 
+## What this is
+
+A public-source research atlas and source toolkit for policy researchers working on Syria and regional historical context.
+
+## Who it is for
+
+- Policy researchers who need reproducible, source-qualified evidence packets.
+- Analysts who need to inspect historical conflict observations without inventing conclusions.
+- Teams that need explicit boundaries between source text, extracted structure and analyst interpretation.
+
+## 3-command quickstart
+
+```sh
+python3 -m pip install -e .
+python3 scripts/build_policy_case.py --output /tmp/policy-case
+python3 -m http.server 8768 --bind 127.0.0.1 --directory /tmp/policy-case
+```
+
+Open **http://127.0.0.1:8768/**.
+
+Key links: [Historical atlas](docs/historical-atlas.md) · [Policy document workflow](docs/policy-document.md) · [Document workshop](docs/document-workshop.md) · [Media comparison](docs/media-assessment.md) · [Tour](docs/TOUR.md)
+
 | Start with a question | What you can do | Guide |
 | --- | --- | --- |
 | Where did recorded violence concentrate? | Explore 120,576 UCDP observations and separate annual country data; inspect original fields and share a filtered view. | [Historical atlas](docs/historical-atlas.md) · [Shareable research views](docs/research-navigation.md) |
@@ -13,8 +35,8 @@ Explore historical conflict data, examine political documents and compare report
 ## Try the complete policy-document case
 
 ```sh
-python scripts/build_policy_case.py --output output/policy-case
-python -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
+python3 scripts/build_policy_case.py --output output/policy-case
+python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
 ```
 
 Open **http://127.0.0.1:8768/**. Trace Executive Order 14179 from complete captured
@@ -32,8 +54,8 @@ The current implementation is on the default branch. Python 3.11+ is sufficient 
 git clone https://github.com/sargonxg/Syria-political-analysis.git
 cd Syria-political-analysis
 python -m pip install -e .
-python scripts/build_showcase.py
-python -m http.server 8766 --bind 127.0.0.1 --directory dist
+python3 scripts/build_showcase.py
+python3 -m http.server 8766 --bind 127.0.0.1 --directory dist
 ```
 
 Open **http://127.0.0.1:8766/observations/**. The committed, licensed snapshots build offline. The source directory and seven-layer context desk remain available at `/sources/` and `/`. The political/media worked study is at `/politics/`. Run the [document CLI](docs/document-workshop.md) on a local text file, or inspect the [worked political/media selections](docs/political-developments.md).

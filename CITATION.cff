@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Syria political analysis"
+message: "If you use this repository, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Catanzariti
+    given-names: Giulio
+repository-code: "https://github.com/sargonxg/Syria-political-analysis"
+license: MIT
