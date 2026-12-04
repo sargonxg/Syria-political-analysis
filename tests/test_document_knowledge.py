@@ -298,6 +298,44 @@ class DocumentKnowledgeTests(unittest.TestCase):
                 alias.symlink_to(out, target_is_directory=True)
                 self.assertEqual(run(["--output", str(alias / "new")]).returncode, 2)
 
+    def test_smoke_script_builds_and_asserts_key_artifacts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "smoke"
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts/smoke_policy_case.py"),
+                    "--output",
+                    str(out),
+                ],
+                check=False,
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertTrue(report["ok"])
+            self.assertTrue(report["reopen_verified"])
+            self.assertEqual(report["required_files"], 16)
+            self.assertTrue((out / "index.html").is_file())
+            self.assertTrue((out / "research.sqlite3").is_file())
+            self.assertEqual(
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(ROOT / "scripts/smoke_policy_case.py"),
+                        "--output",
+                        str(out),
+                    ],
+                    check=False,
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                ).returncode,
+                2,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
