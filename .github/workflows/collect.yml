@@ -19,7 +19,7 @@ jobs:
       - run: syria-analysis coverage
       - run: policy-analysis --country SY ontology
       - run: policy-analysis --country SY ontology --format jsonld
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: reviewed-before-commit-source-refresh
           path: |
