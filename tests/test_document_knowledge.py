@@ -235,6 +235,47 @@ class DocumentKnowledgeTests(unittest.TestCase):
         self.assertIn("&lt;/script&gt;", page)
         self.assertIn("connect-src 'none'", page)
         self.assertIn("sha256-", page)
+        self.assertIn("Showing:", page)
+
+    def test_viewer_refuses_incomplete_selection_and_malformed_receipt(self):
+        contexts = {
+            t["id"]: select_context(self.text, self.source, self.model, t["id"])
+            for t in self.model["tasks"]
+        }
+        evaluations = {
+            t["id"]: evaluate_selection(self.text, self.source, self.model, t["id"])
+            for t in self.model["tasks"]
+        }
+        incomplete = copy.deepcopy(contexts)
+        incomplete["action-plan"]["context"]["assertions"] = [
+            claim
+            for claim in incomplete["action-plan"]["context"]["assertions"]
+            if claim["id"] != "appropriations-limit"
+        ]
+        with self.assertRaisesRegex(ValueError, "dropped required context"):
+            viewer(self.text, self.receipt, self.model, incomplete, evaluations)
+
+        broken_capture = copy.deepcopy(self.receipt)
+        broken_capture["capture"] = "not-an-object"
+        with self.assertRaisesRegex(ValueError, "capture metadata"):
+            viewer(self.text, broken_capture, self.model, contexts, evaluations)
+
+        broken_license = copy.deepcopy(self.receipt)
+        broken_license["license"] = "plain-string"
+        with self.assertRaisesRegex(ValueError, "license metadata"):
+            viewer(self.text, broken_license, self.model, contexts, evaluations)
+
+        undated = copy.deepcopy(self.receipt)
+        undated["published_on"] = None
+        undated["signed_on"] = None
+        page = viewer(self.text, undated, self.model, contexts, evaluations)
+        self.assertIn("published not supplied", page)
+        self.assertIn("signed not supplied", page)
+        self.assertNotIn("published None", page)
+        self.assertIn(
+            "No research task is available in this case.",
+            page,
+        )
 
     def test_cli_build_reopen_and_write_refusals(self):
         with tempfile.TemporaryDirectory() as temp:
