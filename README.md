@@ -8,23 +8,33 @@ Explore historical conflict data, examine political documents and compare report
 
 A public-source research atlas and source toolkit for policy researchers working on Syria and regional historical context.
 
+**Why not a generic dashboard?** See [docs/ADVANTAGE.md](docs/ADVANTAGE.md): retained source text, typed assertions, omissions and exportable packets stay inspectable.
+
 ## Who it is for
 
 - Policy researchers who need reproducible, source-qualified evidence packets.
 - Analysts who need to inspect historical conflict observations without inventing conclusions.
 - Teams that need explicit boundaries between source text, extracted structure and analyst interpretation.
 
-## 3-command quickstart
+## First inspectable demo (policy case + smoke)
+
+Recommended first path — no model, cloud account or live feed:
 
 ```sh
 python3 -m pip install -e .
-python3 scripts/build_policy_case.py --output /tmp/policy-case
-python3 -m http.server 8768 --bind 127.0.0.1 --directory /tmp/policy-case
+python3 scripts/ensure_policy_case.py
+python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
 ```
 
-Open **http://127.0.0.1:8768/**.
+Open **http://127.0.0.1:8768/**. `ensure_policy_case.py` builds `output/policy-case` only when absent, then prints the same open-URL command.
 
-Key links: [Historical atlas](docs/historical-atlas.md) · [Policy document workflow](docs/policy-document.md) · [Document workshop](docs/document-workshop.md) · [Media comparison](docs/media-assessment.md) · [Tour](docs/TOUR.md)
+One-shot artifact smoke check:
+
+```sh
+python3 scripts/smoke_policy_case.py --output /tmp/policy-case-smoke
+```
+
+Key links: [Advantage](docs/ADVANTAGE.md) · [Policy-document knowledge case](docs/policy-document-knowledge.md) · [Tour](docs/TOUR.md) · [Historical atlas](docs/historical-atlas.md) · [Policy document workflow](docs/policy-document.md) · [Document workshop](docs/document-workshop.md) · [Media comparison](docs/media-assessment.md)
 
 | Start with a question | What you can do | Guide |
 | --- | --- | --- |
@@ -36,17 +46,19 @@ Key links: [Historical atlas](docs/historical-atlas.md) · [Policy document work
 
 ## Try the complete policy-document case
 
+Same demo as the first inspectable path above. Trace Executive Order 14179 from
+complete captured text through a source-qualified graph and searchable SQLite
+store to a bounded research prompt. All 17 text blocks are retained; eight
+semantic assertions are explicitly unreviewed drafts. Inspect how a shorter
+selection can lose legal and funding qualifications.
+[Provenance, ontology, exact measurements and limits](docs/policy-document-knowledge.md).
+No model call, cloud account or dependency installation is required.
+
 ```sh
-python3 scripts/build_policy_case.py --output output/policy-case
+python3 scripts/ensure_policy_case.py
+# or: python3 scripts/build_policy_case.py --output output/policy-case
 python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
 ```
-
-Open **http://127.0.0.1:8768/**. Trace Executive Order 14179 from complete captured
-text through a source-qualified graph and searchable SQLite store to a bounded
-research prompt. All 17 text blocks are retained; eight semantic assertions are
-explicitly unreviewed drafts. Inspect how a shorter selection can lose legal and
-funding qualifications. [Provenance, ontology, exact measurements and limits](docs/policy-document-knowledge.md).
-No model call, cloud account or dependency installation is required.
 
 ## Try the current implementation
 
