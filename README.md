@@ -33,7 +33,7 @@ One-shot artifact smoke check:
 python3 scripts/smoke_policy_case.py --output /tmp/policy-case-smoke
 ```
 
-Key links: [Advantage](docs/ADVANTAGE.md) · [Golden path](docs/GOLDEN_PATH.md) · [Policy-document knowledge case](docs/policy-document-knowledge.md) · [Tour](docs/TOUR.md) · [Historical atlas](docs/historical-atlas.md) · [Policy document workflow](docs/policy-document.md) · [Document workshop](docs/document-workshop.md) · [Media comparison](docs/media-assessment.md)
+Key links: [Advantage](docs/ADVANTAGE.md) · [Golden path](docs/GOLDEN_PATH.md) (policy-case → atlas → Workbench selection) · [Policy-document knowledge case](docs/policy-document-knowledge.md) · [Tour](docs/TOUR.md) · [Historical atlas](docs/historical-atlas.md) · [Policy document workflow](docs/policy-document.md) · [Document workshop](docs/document-workshop.md) · [Media comparison](docs/media-assessment.md)
 
 | Start with a question | What you can do | Guide |
 | --- | --- | --- |
