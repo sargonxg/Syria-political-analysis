@@ -15,9 +15,9 @@ Python 3.11+ with the standard SQLite FTS5 extension is sufficient. From the
 repository root (see [TOUR.md](TOUR.md) for the verified virtualenv install):
 
 ```sh
-python3 scripts/ensure_policy_case.py
-# or: python3 scripts/build_policy_case.py --output output/policy-case
-python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
+bash scripts/demo_policy_case.sh
+# manual: python3 scripts/ensure_policy_case.py
+#         python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
 ```
 
 Open **http://127.0.0.1:8768/**. Choose one of four questions, follow a graph

@@ -90,10 +90,13 @@ def _validate_task_selection(task_id, claims, paragraphs, entities):
     )
     selected = set(claim_ids)
     for claim in claims:
+        requires = claim.get("requires", [])
+        _require(
+            isinstance(requires, list),
+            f"Assertion {claim['id']} requires must be a list",
+        )
         missing_deps = [
-            required
-            for required in claim.get("requires", [])
-            if required not in selected
+            required for required in requires if required not in selected
         ]
         _require(
             not missing_deps,
@@ -108,6 +111,17 @@ def _validate_task_selection(task_id, claims, paragraphs, entities):
             _require(
                 pid in paragraphs,
                 f"Selection for {task_id} is missing evidence paragraph {pid}",
+            )
+            span = paragraphs[pid].get("span")
+            _require(
+                isinstance(span, dict)
+                and isinstance(span.get("start"), int)
+                and isinstance(span.get("end"), int),
+                f"Selection for {task_id} has malformed span on paragraph {pid}",
+            )
+            _require(
+                isinstance(paragraphs[pid].get("text"), str),
+                f"Selection for {task_id} is missing text on paragraph {pid}",
             )
         for field in ("subject_id", "object_id"):
             _require(
@@ -176,7 +190,7 @@ def viewer(text, receipt, model, selections, evaluations):
                 edge_lines.append(
                     f'<line x1="260" y1="{y}" x2="535" y2="{evidence_y[pid]}"/>'
                 )
-            for required in claim["requires"]:
+            for required in claim.get("requires", []):
                 other = claim_y[required]
                 edge_lines.append(
                     f'<path d="M250 {y} C205 {y},205 {other},250 {other}" stroke="#ac8150" stroke-dasharray="3 3" fill="none"><title>{e(claim["id"])} requires {e(required)}</title></path>'
@@ -213,7 +227,7 @@ def viewer(text, receipt, model, selections, evaluations):
             )
             actor_labels = [entities[a]["label"] for a in claim["addressed_to_ids"]]
             details.append(
-                f'<article class="row" id="{e(key)}-{e(claim["id"])}"><span class="label">{e(claim["epistemic_type"])} · unreviewed draft</span><h3>{e(claim["id"])}</h3><p class="meta">{e(typed)}</p><p>{e(claim["statement"])}</p><p><strong>Source verb:</strong> {e(claim["source_verb"])}</p><p><strong>Qualification:</strong> {e(claim["qualifications"])}</p><p><strong>Addressed roles:</strong> {e("; ".join(actor_labels) or "No addressed actor encoded")}</p><p><strong>Required context:</strong> {e(", ".join(claim["requires"]) or "None declared")}</p><details><summary>Exact source passages and local UTF-8 spans</summary>{quotes}</details></article>'
+                f'<article class="row" id="{e(key)}-{e(claim["id"])}"><span class="label">{e(claim["epistemic_type"])} · unreviewed draft</span><h3>{e(claim["id"])}</h3><p class="meta">{e(typed)}</p><p>{e(claim["statement"])}</p><p><strong>Source verb:</strong> {e(claim["source_verb"])}</p><p><strong>Qualification:</strong> {e(claim["qualifications"])}</p><p><strong>Addressed roles:</strong> {e("; ".join(actor_labels) or "No addressed actor encoded")}</p><p><strong>Required context:</strong> {e(", ".join(claim.get("requires", [])) or "None declared")}</p><details><summary>Exact source passages and local UTF-8 spans</summary>{quotes}</details></article>'
             )
         missing_required = result.get("seed_only_missing_required_ids") or []
         _require(

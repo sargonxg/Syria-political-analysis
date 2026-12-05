@@ -22,11 +22,10 @@ Recommended first path — no model, cloud account or live feed:
 
 ```sh
 python3 -m pip install -e .
-python3 scripts/ensure_policy_case.py
-python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
+bash scripts/demo_policy_case.sh
 ```
 
-Open **http://127.0.0.1:8768/**. `ensure_policy_case.py` builds `output/policy-case` only when absent, then prints the same open-URL command.
+Open **http://127.0.0.1:8768/**. The demo wraps `ensure_policy_case.py` (builds `output/policy-case` only when absent) and prints the `http.server` command.
 
 One-shot artifact smoke check:
 
@@ -55,9 +54,9 @@ selection can lose legal and funding qualifications.
 No model call, cloud account or dependency installation is required.
 
 ```sh
-python3 scripts/ensure_policy_case.py
-# or: python3 scripts/build_policy_case.py --output output/policy-case
-python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
+bash scripts/demo_policy_case.sh
+# manual: python3 scripts/ensure_policy_case.py
+#         python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
 ```
 
 ## Try the current implementation

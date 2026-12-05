@@ -255,6 +255,26 @@ class DocumentKnowledgeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dropped required context"):
             viewer(self.text, self.receipt, self.model, incomplete, evaluations)
 
+        string_requires = copy.deepcopy(contexts)
+        for claim in string_requires["action-plan"]["context"]["assertions"]:
+            if claim["id"] == "action-plan":
+                claim["requires"] = "appropriations-limit"
+                break
+        with self.assertRaisesRegex(ValueError, "requires must be a list"):
+            viewer(self.text, self.receipt, self.model, string_requires, evaluations)
+
+        bad_span = copy.deepcopy(contexts)
+        for paragraph in bad_span["action-plan"]["context"]["paragraphs"]:
+            if paragraph["id"] in {
+                pid
+                for claim in bad_span["action-plan"]["context"]["assertions"]
+                for pid in claim["paragraph_ids"]
+            }:
+                paragraph["span"] = {"start": "0", "end": 1}
+                break
+        with self.assertRaisesRegex(ValueError, "malformed span"):
+            viewer(self.text, self.receipt, self.model, bad_span, evaluations)
+
         broken_capture = copy.deepcopy(self.receipt)
         broken_capture["capture"] = "not-an-object"
         with self.assertRaisesRegex(ValueError, "capture metadata"):

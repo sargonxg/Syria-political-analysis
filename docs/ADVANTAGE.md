@@ -25,11 +25,18 @@ live feed:
 
 ```sh
 python3 -m pip install -e .
+bash scripts/demo_policy_case.sh
+```
+
+That wrapper runs `ensure_policy_case.py` (builds only when absent) and prints the
+local `http.server` command. Open **http://127.0.0.1:8768/**.
+
+Manual equivalent:
+
+```sh
 python3 scripts/ensure_policy_case.py
 python3 -m http.server 8768 --bind 127.0.0.1 --directory output/policy-case
 ```
-
-Open **http://127.0.0.1:8768/**.
 
 One-shot artifact check:
 

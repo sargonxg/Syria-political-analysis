@@ -17,7 +17,13 @@ python3 -m venv .venv
 
 ## 2) Build and open the complete policy-document case
 
-Preferred (builds `output/policy-case` only when absent):
+One-button demo (ensure + print serve command):
+
+```sh
+bash scripts/demo_policy_case.sh
+```
+
+Preferred manual path (builds `output/policy-case` only when absent):
 
 ```sh
 .venv/bin/python scripts/ensure_policy_case.py
