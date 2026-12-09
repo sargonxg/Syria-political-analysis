@@ -95,9 +95,7 @@ def _validate_task_selection(task_id, claims, paragraphs, entities):
             isinstance(requires, list),
             f"Assertion {claim['id']} requires must be a list",
         )
-        missing_deps = [
-            required for required in requires if required not in selected
-        ]
+        missing_deps = [required for required in requires if required not in selected]
         _require(
             not missing_deps,
             f"Selection for {task_id} dropped required context: {', '.join(missing_deps)}",
